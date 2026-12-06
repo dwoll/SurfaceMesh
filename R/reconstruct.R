@@ -198,33 +198,33 @@ reconstructAFS <- function(x, nNeighbors, repairSoup=TRUE, normals=FALSE) {
 #' shade3d(mesh_psr_rgl, col="gray")
 #'
 #' @export
-reconstructPoisson <- function(
-  x,
-  normalsFun= getNormalsFun(6L),
-  spacing,
-  smAngle   = 20,
-  smRadius  = 30,
-  smDistance= 0.375,
-  normals   = FALSE) {
-  xIn <- getVertsMat(x, nPtsMin=4L)
-  if(!is.function(normalsFun) || !inherits(normalsFun, "CGALnormalsFun")) {
-    stop("Invalid argument `normalsFun` must be a function as ",
-         "returned by `getNormalsFun`")
-  }
-  if(missing(spacing)) {
-    spacing <- -1.0
-  } else {
-    stopifnot(isPositiveNumber(spacing))
-  }
-  stopifnot(isPositiveNumber(smAngle))
-  stopifnot(isPositiveNumber(smRadius))
-  stopifnot(isPositiveNumber(smDistance))
-  ## normalsIn matrix does not need to be transposed because it comes vom C++
-  normalsIn <- normalsFun(xIn)
-  mesh_cpp  <- reconstructPoisson_cpp(
-    t(xIn), normalsIn, spacing, smAngle, smRadius, smDistance, normals)
-  fromCPP(mesh_cpp)
-}
+# reconstructPoisson <- function(
+#   x,
+#   normalsFun= getNormalsFun(6L),
+#   spacing,
+#   smAngle   = 20,
+#   smRadius  = 30,
+#   smDistance= 0.375,
+#   normals   = FALSE) {
+#   xIn <- getVertsMat(x, nPtsMin=4L)
+#   if(!is.function(normalsFun) || !inherits(normalsFun, "CGALnormalsFun")) {
+#     stop("Invalid argument `normalsFun` must be a function as ",
+#          "returned by `getNormalsFun`")
+#   }
+#   if(missing(spacing)) {
+#     spacing <- -1.0
+#   } else {
+#     stopifnot(isPositiveNumber(spacing))
+#   }
+#   stopifnot(isPositiveNumber(smAngle))
+#   stopifnot(isPositiveNumber(smRadius))
+#   stopifnot(isPositiveNumber(smDistance))
+#   ## normalsIn matrix does not need to be transposed because it comes vom C++
+#   normalsIn <- normalsFun(xIn)
+#   mesh_cpp  <- reconstructPoisson_cpp(
+#     t(xIn), normalsIn, spacing, smAngle, smRadius, smDistance, normals)
+#   fromCPP(mesh_cpp)
+# }
 
 #' @title Scale-space surface reconstruction
 #' @description Scale-space surface reconstruction of a 3D surface mesh from a cloud of 3D points.

@@ -50,23 +50,23 @@
 #' wire3d(mesh_psr_rgl)
 #'
 #' @export
-getNormalsFun <- function(x, method = c("PCA", "Jet")) {
-  method_choices <- c("pca", "jet")
-  method         <- match.arg(tolower(method), choices=method_choices)
-  x <- as.integer(x)
-  if(x < 2L) {
-    stop("There must be at least two neighbors.", call. = TRUE)
-  }
-  fun <- function(points) {
-    if(!is.matrix(points) || !is.numeric(points) || (ncol(points) != 3L) || (nrow(points) <= 3L)) {
-      stop("The `points` argument must be a numeric matrix with 3 columns and at least 4 points.", call. = TRUE)
-    }
-    storage.mode(points) <- "double"
-    if(anyNA(points)) {
-      stop("`points` may not have missing values.", call. =TRUE)
-    }
-    normals_jet_pca_cpp(t(points), x, method)
-  }
-  class(fun) <- "CGALnormalsFun"
-  fun
-}
+# getNormalsFun <- function(x, method = c("PCA", "Jet")) {
+#   method_choices <- c("pca", "jet")
+#   method         <- match.arg(tolower(method), choices=method_choices)
+#   x <- as.integer(x)
+#   if(x < 2L) {
+#     stop("There must be at least two neighbors.", call. = TRUE)
+#   }
+#   fun <- function(points) {
+#     if(!is.matrix(points) || !is.numeric(points) || (ncol(points) != 3L) || (nrow(points) <= 3L)) {
+#       stop("The `points` argument must be a numeric matrix with 3 columns and at least 4 points.", call. = TRUE)
+#     }
+#     storage.mode(points) <- "double"
+#     if(anyNA(points)) {
+#       stop("`points` may not have missing values.", call. =TRUE)
+#     }
+#     normals_jet_pca_cpp(t(points), x, method)
+#   }
+#   class(fun) <- "CGALnormalsFun"
+#   fun
+# }

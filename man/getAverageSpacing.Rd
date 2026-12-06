@@ -38,7 +38,6 @@ getAverageSpacing(pts, nNeighbors=6L)
 }
 \seealso{
 \code{\link[SurfaceMesh]{removeOutliers}},
-\code{\link[SurfaceMesh]{reconstructPoisson}},
 \code{\link[SurfaceMesh]{reconstructSSS}},
 \code{\link[SurfaceMesh]{alphaWrap}}
 }

@@ -51,7 +51,6 @@ dim(ptsAfter)
 }
 \seealso{
 \code{\link[SurfaceMesh]{reconstructAFS}},
-\code{\link[SurfaceMesh]{reconstructPoisson}},
 \code{\link[SurfaceMesh]{reconstructSSS}},
 \code{\link[SurfaceMesh]{alphaWrap}}
 }

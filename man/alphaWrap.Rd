@@ -55,8 +55,7 @@ shade3d(mesh_aw_rgl, col="gray")
 }
 \seealso{
 See also \code{\link[SurfaceMesh]{reconstructAFS}},
-\code{\link[SurfaceMesh]{reconstructSSS}},
-\code{\link[SurfaceMesh]{reconstructPoisson}} for other surface reconstruction
+\code{\link[SurfaceMesh]{reconstructSSS}} for other surface reconstruction
 methods.
 }
 \author{
