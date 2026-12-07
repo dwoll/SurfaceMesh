@@ -221,9 +221,13 @@ reconstructPoisson <- function(
   stopifnot(isPositiveNumber(smDistance))
   ## normalsIn matrix does not need to be transposed because it comes vom C++
   normalsIn <- normalsFun(xIn)
-  mesh_cpp  <- reconstructPoisson_cpp(
-    t(xIn), normalsIn, spacing, smAngle, smRadius, smDistance, normals)
-  fromCPP(mesh_cpp)
+
+  # TODO
+  # add back once new version of BH is on CRAN
+  # mesh_cpp  <- reconstructPoisson_cpp(
+  #   t(xIn), normalsIn, spacing, smAngle, smRadius, smDistance, normals)
+  # fromCPP(mesh_cpp)
+  NULL
 }
 
 #' @title Scale-space surface reconstruction

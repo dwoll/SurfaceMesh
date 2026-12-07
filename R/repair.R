@@ -80,21 +80,21 @@ fillBoundaryHoles <- function(
 #' verts1 <- vapply(c(0, 2, 4, 1, 3),
 #'                  function(i) { c(cos(2*i*pi/5), sin(2*i*pi/5), 0.3) },
 #'                  numeric(3L))
-#' 
+#'
 #' verts2 <- vapply(c(0, 2, 4, 1, 3),
 #'                  function(i) { c(cos(2*i*pi/5), sin(2*i*pi/5), -0.3) },
 #'                  numeric(3L))
-#' 
+#'
 #' vertices    <- t(cbind(verts1, verts2))
 #' pentagramms <- rbind(1L:5L, 6L:10L)
-#' 
+#'
 #' rectangles <- rbind(
 #'     c(1L, 2L, 7L, 6L),
 #'     c(2L, 3L, 8L, 7L),
 #'     c(3L, 4L, 9L, 8L),
 #'     c(4L, 5L, 10L, 9L),
 #'     c(5L, 1L, 6L, 10L))
-#' 
+#'
 #' faces <- list(
 #'     pentagramms[1L, ],
 #'     pentagramms[2L, ],
@@ -103,10 +103,10 @@ fillBoundaryHoles <- function(
 #'     rectangles[3L, ],
 #'     rectangles[4L, ],
 #'     rectangles[5L, ])
-#' 
+#'
 #' mesh <- makeMesh(vertices, faces)
 #' doesSelfIntersect(mesh)
-#' 
+#'
 #' mesh_nsi <- removeSelfIntersections(mesh)
 #' getVolume(mesh_nsi)
 #'
@@ -123,6 +123,7 @@ removeSelfIntersections <- function(
   method    <- match.arg(method, choices=method_choices)
   methodInt <- match(method, method_choices)
   meshCPP   <- fromR(x)
-  mesh      <- removeSelfIntersections_cpp(meshCPP, methodInt, normals, verbose)
-  fromCPP(mesh)
+  # mesh      <- removeSelfIntersections_cpp(meshCPP, methodInt, normals, verbose)
+  # fromCPP(mesh)
+  NULL
 }

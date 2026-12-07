@@ -31,6 +31,7 @@ A \code{CGALmesh} object.
 \description{
 Reconstruction of a 3D surface mesh from a cloud of 3D
 points by alpha wrapping.
+Temporarily not implemented until solution for integer overflow is found.
 }
 \details{
 See \url{https://doc.cgal.org/latest/Alpha_wrap_3/} for details.
@@ -43,14 +44,14 @@ mesh_rgl    <- toRGL(mesh)
 mesh_aw     <- alphaWrap(mesh,
                          alphaRel =10,
                          offsetRel=300)
-mesh_aw_rgl <- toRGL(mesh_aw)
-
-mfrow3d(1, 2)
-view3d(0, -90, zoom=0.7)
-shade3d(mesh_rgl, col="gray")
-next3d()
-view3d(0, -90, zoom=0.7)
-shade3d(mesh_aw_rgl, col="gray")
+# mesh_aw_rgl <- toRGL(mesh_aw)
+#
+# mfrow3d(1, 2)
+# view3d(0, -90, zoom=0.7)
+# shade3d(mesh_rgl, col="gray")
+# next3d()
+# view3d(0, -90, zoom=0.7)
+# shade3d(mesh_aw_rgl, col="gray")
 
 }
 \seealso{

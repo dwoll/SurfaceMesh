@@ -42,6 +42,7 @@ A \code{CGALmesh} object.
 }
 \description{
 Poisson reconstruction of a 3D surface mesh from a cloud of 3D points.
+Temporarily not implemented until new version of package BH is on CRAN.
 }
 \details{
 See \url{https://doc.cgal.org/latest/Poisson_surface_reconstruction_3/}
@@ -59,13 +60,11 @@ mesh_psr <- reconstructPoisson(mesh[["vertices"]],
                                smAngle=20,
                                smRadius=1,
                                smDistance=20)
-mesh_psr_rgl <- toRGL(mesh_psr)
-
-mfrow3d(1, 2)
-shade3d(mesh_rgl, col="gray")
-next3d()
-shade3d(mesh_psr_rgl, col="gray")
-
+# mesh_psr_rgl <- toRGL(mesh_psr)
+# mfrow3d(1, 2)
+# shade3d(mesh_rgl, col="gray")
+# next3d()
+# shade3d(mesh_psr_rgl, col="gray")
 }
 \seealso{
 \code{\link[SurfaceMesh]{removeOutliers}},

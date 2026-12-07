@@ -43,13 +43,14 @@ mesh_psr <- reconstructPoisson(mesh[["vertices"]],
                                smRadius=1.5,
                                smDistance=0.3)
 
-mesh_psr_rgl <- toRGL(mesh_psr)
-
-open3d(windowRect=50 + c(0, 0, 800, 400))
-mfrow3d(1, 2)
-wire3d(mesh_rgl)
-next3d()
-wire3d(mesh_psr_rgl)
+# TODO
+# add back once new version of BH is on CRAN
+# mesh_psr_rgl <- toRGL(mesh_psr)
+# open3d(windowRect=50 + c(0, 0, 800, 400))
+# mfrow3d(1, 2)
+# wire3d(mesh_rgl)
+# next3d()
+# wire3d(mesh_psr_rgl)
 
 }
 \author{

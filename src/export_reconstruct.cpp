@@ -18,7 +18,9 @@
 #include <CGAL/Polyhedron_items_with_id_3.h>
 #include <CGAL/Advancing_front_surface_reconstruction.h>
 #include <CGAL/Scale_space_surface_reconstruction_3.h>
-#include <CGAL/poisson_surface_reconstruction.h>
+// TODO
+// add back once new version of BH is on CRAN
+// #include <CGAL/poisson_surface_reconstruction.h>
 #include <CGAL/jet_smooth_point_set.h>
 #include <CGAL/remove_outliers.h>
 #include <CGAL/compute_average_spacing.h>
@@ -181,6 +183,9 @@ Rcpp::List reconstructPoisson_cpp(const Rcpp::NumericMatrix pts,
                                   const double smRadius,
                                   const double smDistance,
                                   const bool normals) {
+// TODO
+// add back once new version of BH is on CRAN
+/*
   const std::size_t nPts = pts.ncol();
   using P3V3 = std::pair<Point3, Vector3>;  // Point3 with normal Vector3
   std::vector<P3V3> points_wn(nPts);   // points with normals
@@ -195,7 +200,7 @@ Rcpp::List reconstructPoisson_cpp(const Rcpp::NumericMatrix pts,
   double spacingUse;
   if(spacing == -1.0) {
     spacingUse = CGAL::compute_average_spacing<SEQ_TAG>(
-      points_wn, 6, /* knn = 1 ring */
+      points_wn, 6, // knn = 1 ring
       CGAL::parameters::point_map(CGAL::First_of_pair_property_map<P3V3>()));
   } else {
       spacingUse = spacing;
@@ -240,6 +245,8 @@ Rcpp::List reconstructPoisson_cpp(const Rcpp::NumericMatrix pts,
       }
   }
   return get_rmesh<K, Mesh3, Point3, Vector3>(mesh, false, normals);
+ */
+  return Rcpp::List::create();
 }
 
 // ----------------------------------------------------------------------- //

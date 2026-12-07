@@ -42,6 +42,7 @@ A \code{CGALmesh} object.
 Remeshing algorithm based on Delaunay refinement of a
 restricted Delaunay triangulation.
 Includes triangulation if mesh is not already triangle.
+Temporarily not implemented until new version of package BH is on CRAN.
 }
 \details{
 See \url{https://doc.cgal.org/latest/PMP_Remeshing/} for details.
@@ -56,15 +57,14 @@ mesh_d     <- remeshDelaunay(mesh,
                              edgeSize=0.2,
                              facetDist=0.2,
                              protectConstraints=TRUE)
-mesh_d_rgl <- toRGL(mesh_d)
-
-open3d(windowRect=50 + c(0, 0, 800, 400))
-mfrow3d(1, 2)
-view3d(0, 30, zoom=0.8)
-wire3d(mesh_rgl)
-next3d()
-view3d(0, 30, zoom=0.8)
-wire3d(mesh_d_rgl)
+# mesh_d_rgl <- toRGL(mesh_d)
+# open3d(windowRect=50 + c(0, 0, 800, 400))
+# mfrow3d(1, 2)
+# view3d(0, 30, zoom=0.8)
+# wire3d(mesh_rgl)
+# next3d()
+# view3d(0, 30, zoom=0.8)
+# wire3d(mesh_d_rgl)
 
 }
 \seealso{

@@ -264,10 +264,12 @@ shade3d(mesh_fill_rgl, col="violetred")
 
 TODO: Use a mesh with self-intersections.
 
+**Temporarily not implemented until new version of package BH is on CRAN.**
+
 ```{r}
-mesh     <- makeMesh(dataPentaPrism, triangulate=TRUE)
-mesh_nsi <- removeSelfIntersections(mesh)
-getVolume(mesh_nsi)
+# mesh     <- makeMesh(dataPentaPrism, triangulate=TRUE)
+# mesh_nsi <- removeSelfIntersections(mesh)
+# getVolume(mesh_nsi)
 ```
 
 ## Randomly Sample Points on a Mesh
@@ -344,21 +346,23 @@ wire3d(mesh_d_rgl)
 
 ## Surface Delaunay
 
-```{r}
-mesh     <- makeMesh(dataPentaPrism, triangulate=TRUE)
-mesh_rgl <- toRGL(mesh)
-mesh_d   <- remeshDelaunay(mesh,
-                           edgeSize=0.2,
-                           facetDist=0.2,
-                           protectConstraints=TRUE)
-mesh_d_rgl <- toRGL(mesh_d)
+**Temporarily not implemented until new version of package BH is on CRAN.**
 
-mfrow3d(1, 2)
-view3d(0, 30, zoom=0.8)
-wire3d(mesh_rgl)
-next3d()
-view3d(0, 30, zoom=0.8)
-wire3d(mesh_d_rgl)
+```{r}
+# mesh     <- makeMesh(dataPentaPrism, triangulate=TRUE)
+# mesh_rgl <- toRGL(mesh)
+# mesh_d   <- remeshDelaunay(mesh,
+#                            edgeSize=0.2,
+#                            facetDist=0.2,
+#                            protectConstraints=TRUE)
+# mesh_d_rgl <- toRGL(mesh_d)
+#
+# mfrow3d(1, 2)
+# view3d(0, 30, zoom=0.8)
+# wire3d(mesh_rgl)
+# next3d()
+# view3d(0, 30, zoom=0.8)
+# wire3d(mesh_d_rgl)
 ```
 
 ## Isotropic
@@ -573,40 +577,44 @@ shade3d(mesh_sss_rgl, col="rosybrown4")
 
 See [`CGAL` SSS](https://doc.cgal.org/latest/Poisson_surface_reconstruction_3/)
 
-```{r}
-mesh     <- makeMesh(dataSeptuaginta)
-mesh_rgl <- toRGL(mesh)
-mesh_psr <- reconstructPoisson(mesh[["vertices"]],
-                               normalsFun=getNormalsFun(6L),
-                               smAngle=20,
-                               smRadius=1,
-                               smDistance=20)
-mesh_psr_rgl <- toRGL(mesh_psr)
+**Temporarily not implemented until new version of package BH is on CRAN.**
 
-mfrow3d(1, 2)
-shade3d(mesh_rgl, col="gray")
-next3d()
-shade3d(mesh_psr_rgl, col="gray")
+```{r}
+# mesh     <- makeMesh(dataSeptuaginta)
+# mesh_rgl <- toRGL(mesh)
+# mesh_psr <- reconstructPoisson(mesh[["vertices"]],
+#                                normalsFun=getNormalsFun(6L),
+#                                smAngle=20,
+#                                smRadius=1,
+#                                smDistance=20)
+# mesh_psr_rgl <- toRGL(mesh_psr)
+#
+# mfrow3d(1, 2)
+# shade3d(mesh_rgl, col="gray")
+# next3d()
+# shade3d(mesh_psr_rgl, col="gray")
 ```
 
 ## Alpha Wrapping
 
 See [`CGAL` Alpha Wrapping](https://doc.cgal.org/latest/Alpha_wrap_3/)
 
-```{r}
-mesh        <- dataHeart1
-mesh_rgl    <- toRGL(mesh)
-mesh_aw     <- alphaWrap(mesh,
-                         alphaRel =10,
-                         offsetRel=300)
-mesh_aw_rgl <- toRGL(mesh_aw)
+**Temporarily not implemented until solution for integer overflow is found.**
 
-mfrow3d(1, 2)
-view3d(0, -90, zoom=0.7)
-shade3d(mesh_rgl, col="olivedrab3")
-next3d()
-view3d(0, -90, zoom=0.7)
-shade3d(mesh_aw_rgl, col="mediumseagreen")
+```{r}
+# mesh        <- dataHeart1
+# mesh_rgl    <- toRGL(mesh)
+# mesh_aw     <- alphaWrap(mesh,
+#                          alphaRel =10,
+#                          offsetRel=300)
+# mesh_aw_rgl <- toRGL(mesh_aw)
+#
+# mfrow3d(1, 2)
+# view3d(0, -90, zoom=0.7)
+# shade3d(mesh_rgl, col="olivedrab3")
+# next3d()
+# view3d(0, -90, zoom=0.7)
+# shade3d(mesh_aw_rgl, col="mediumseagreen")
 ```
 
 # Bounding Shapes

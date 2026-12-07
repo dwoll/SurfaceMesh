@@ -14,10 +14,14 @@
 #include "SurfaceMesh.h"
 #endif
 
-#include <CGAL/make_conforming_constrained_Delaunay_triangulation_3.h>
+#include <CGAL/boost/graph/border.h>
+#include <CGAL/Polygon_mesh_processing/polygon_soup_self_intersections.h>
+// TODO
+// add back once new version of BH is on CRAN
+// #include <CGAL/make_conforming_constrained_Delaunay_triangulation_3.h>
+// #include <CGAL/Polygon_mesh_processing/autorefinement.h>
 #include <CGAL/Polygon_mesh_processing/polygon_soup_to_polygon_mesh.h>
 #include <CGAL/Polygon_mesh_processing/orient_polygon_soup.h>
-#include <CGAL/Polygon_mesh_processing/autorefinement.h>
 #include <CGAL/Polygon_mesh_processing/polygon_mesh_to_polygon_soup.h>
 #include <CGAL/Polygon_mesh_processing/repair_polygon_soup.h>
 #include <CGAL/Polygon_mesh_processing/self_intersections.h>
@@ -131,6 +135,9 @@ bool remove_selfint_soup(std::vector<PointT> &points,
                          std::vector<std::vector<std::size_t>> &polygons,
                          const int method,
                          const bool verbose) {
+// TODO
+// add back once new version of BH is on CRAN
+/*
     bool success;
     std::string msg;
     std::string msg_method;
@@ -181,6 +188,8 @@ bool remove_selfint_soup(std::vector<PointT> &points,
     // CGAL::Conforming_constrained_Delaunay_triangulation_3<KernelT> ccdt;
     // ccdt = CGAL::make_conforming_constrained_Delaunay_triangulation_3(points, polygons);
     return success;
+*/
+  return false;
 }
 
 template bool remove_selfint_soup<K, Point3>(
