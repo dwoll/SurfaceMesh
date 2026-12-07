@@ -26,7 +26,6 @@ removeSelfIntersections(
 }
 \description{
 Try to remove self intersections of a 3D surface mesh.
-Temporarily not implemented until new version of package BH is on CRAN.
 }
 \details{
 See \url{https://www.cgal.org/2025/06/13/autorefine-and-snap/} and
@@ -66,8 +65,8 @@ faces <- list(
 mesh <- makeMesh(vertices, faces)
 doesSelfIntersect(mesh)
 
-# mesh_nsi <- removeSelfIntersections(mesh)
-# getVolume(mesh_nsi)
+mesh_nsi <- removeSelfIntersections(mesh)
+getVolume(mesh_nsi)
 
 }
 \seealso{

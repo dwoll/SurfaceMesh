@@ -73,8 +73,7 @@ shade3d(mesh_sss_rgl, col="gray")
 }
 \seealso{
 \code{\link[SurfaceMesh]{removeOutliers}},
-\code{\link[SurfaceMesh]{reconstructAFS}},
-\code{\link[SurfaceMesh]{reconstructPoisson}}, \code{\link[SurfaceMesh]{alphaWrap}}
+\code{\link[SurfaceMesh]{reconstructAFS}}
 }
 \author{
 Originally developed by Stephane Laurent, adapted by Daniel Wollschlaeger.

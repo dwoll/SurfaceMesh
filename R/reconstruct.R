@@ -152,83 +152,80 @@ reconstructAFS <- function(x, nNeighbors, repairSoup=TRUE, normals=FALSE) {
   fromCPP(mesh_cpp)
 }
 
-#' @title Poisson surface reconstruction
-#' @description Poisson reconstruction of a 3D surface mesh from a cloud of 3D points.
-#' @param x A \code{CGALmesh} object, i.e., the output of
-#'   \code{\link[SurfaceMesh]{makeMesh}},
-#'   a \code{\link[rgl]{mesh3d}} object from package \strong{rgl},
-#'   or a numeric matrix with 3 columns which stores the point coordinates,
-#'   one point per row, and at least 4 points.
-#' @param normalsFun A function that accepts a matrix with 3D points and uses it to
-#'   return a matrix with normals. Such a function is returned by
-#'   \code{\link[SurfaceMesh]{getNormalsFun}}.
-#' @param spacing Optional size parameter. Smaller values increase the precision
-#'   of the output mesh at the cost of higher computation time. If missing,
-#'   an average spacing is chosen as a reasonable default value.
-#' @param smAngle Bound for the minimum facet angle in degrees.
-#' @param smRadius Relative bound for the radius of the surface Delaunay balls.
-#' @param smDistance Relative bound for the center-center distances.
-#' @param normals Boolean. Return vertex normals?
-#' @returns A \code{CGALmesh} object.
-#' @details See \url{https://doc.cgal.org/latest/Poisson_surface_reconstruction_3/}
-#'   for details. Performs well if the aim is to approximate a noisy point cloud with a smooth surface.
-#'   Not appropriate if the surface is expected to interpolate the input points.
-#' @seealso \code{\link[SurfaceMesh]{removeOutliers}},
-#'    \code{\link[SurfaceMesh]{reconstructAFS}},
-#'    \code{\link[SurfaceMesh]{reconstructSSS}},
-#'    \code{\link[SurfaceMesh]{alphaWrap}}
-#' @author Originally developed by Stephane Laurent, adapted by Daniel Wollschlaeger.
-#'
-#' @examples
-#' library(SurfaceMesh)
-#' library(rgl)
-#'
-#' mesh     <- makeMesh(dataSeptuaginta)
-#' mesh_rgl <- toRGL(mesh)
-#' mesh_psr <- reconstructPoisson(mesh[["vertices"]],
-#'                                normalsFun=getNormalsFun(6L),
-#'                                smAngle=20,
-#'                                smRadius=1,
-#'                                smDistance=20)
-#' mesh_psr_rgl <- toRGL(mesh_psr)
-#'
-#' mfrow3d(1, 2)
-#' shade3d(mesh_rgl, col="gray")
-#' next3d()
-#' shade3d(mesh_psr_rgl, col="gray")
-#'
-#' @export
-reconstructPoisson <- function(
-  x,
-  normalsFun= getNormalsFun(6L),
-  spacing,
-  smAngle   = 20,
-  smRadius  = 30,
-  smDistance= 0.375,
-  normals   = FALSE) {
-  xIn <- getVertsMat(x, nPtsMin=4L)
-  if(!is.function(normalsFun) || !inherits(normalsFun, "CGALnormalsFun")) {
-    stop("Invalid argument `normalsFun` must be a function as ",
-         "returned by `getNormalsFun`")
-  }
-  if(missing(spacing)) {
-    spacing <- -1.0
-  } else {
-    stopifnot(isPositiveNumber(spacing))
-  }
-  stopifnot(isPositiveNumber(smAngle))
-  stopifnot(isPositiveNumber(smRadius))
-  stopifnot(isPositiveNumber(smDistance))
-  ## normalsIn matrix does not need to be transposed because it comes vom C++
-  normalsIn <- normalsFun(xIn)
-
-  # TODO
-  # add back once new version of BH is on CRAN
-  # mesh_cpp  <- reconstructPoisson_cpp(
-  #   t(xIn), normalsIn, spacing, smAngle, smRadius, smDistance, normals)
-  # fromCPP(mesh_cpp)
-  NULL
-}
+# #' @title Poisson surface reconstruction
+# #' @description Poisson reconstruction of a 3D surface mesh from a cloud of 3D points.
+# #' @param x A \code{CGALmesh} object, i.e., the output of
+# #'   \code{\link[SurfaceMesh]{makeMesh}},
+# #'   a \code{\link[rgl]{mesh3d}} object from package \strong{rgl},
+# #'   or a numeric matrix with 3 columns which stores the point coordinates,
+# #'   one point per row, and at least 4 points.
+# #' @param normalsFun A function that accepts a matrix with 3D points and uses it to
+# #'   return a matrix with normals. Such a function is returned by
+# #'   \code{\link[SurfaceMesh]{getNormalsFun}}.
+# #' @param spacing Optional size parameter. Smaller values increase the precision
+# #'   of the output mesh at the cost of higher computation time. If missing,
+# #'   an average spacing is chosen as a reasonable default value.
+# #' @param smAngle Bound for the minimum facet angle in degrees.
+# #' @param smRadius Relative bound for the radius of the surface Delaunay balls.
+# #' @param smDistance Relative bound for the center-center distances.
+# #' @param normals Boolean. Return vertex normals?
+# #' @returns A \code{CGALmesh} object.
+# #' @details See \url{https://doc.cgal.org/latest/Poisson_surface_reconstruction_3/}
+# #'   for details. Performs well if the aim is to approximate a noisy point cloud with a smooth surface.
+# #'   Not appropriate if the surface is expected to interpolate the input points.
+# #' @seealso \code{\link[SurfaceMesh]{removeOutliers}},
+# #'    \code{\link[SurfaceMesh]{reconstructAFS}},
+# #'    \code{\link[SurfaceMesh]{reconstructSSS}},
+# #'    \code{\link[SurfaceMesh]{alphaWrap}}
+# #' @author Originally developed by Stephane Laurent, adapted by Daniel Wollschlaeger.
+# #'
+# #' @examples
+# #' library(SurfaceMesh)
+# #' library(rgl)
+# #'
+# #' mesh     <- makeMesh(dataSeptuaginta)
+# #' mesh_rgl <- toRGL(mesh)
+# #' mesh_psr <- reconstructPoisson(mesh[["vertices"]],
+# #'                                normalsFun=getNormalsFun(6L),
+# #'                                smAngle=20,
+# #'                                smRadius=1,
+# #'                                smDistance=20)
+# #' mesh_psr_rgl <- toRGL(mesh_psr)
+# #'
+# #' mfrow3d(1, 2)
+# #' shade3d(mesh_rgl, col="gray")
+# #' next3d()
+# #' shade3d(mesh_psr_rgl, col="gray")
+# #'
+# #' @export
+# reconstructPoisson <- function(
+#   x,
+#   normalsFun= getNormalsFun(6L),
+#   spacing,
+#   smAngle   = 20,
+#   smRadius  = 30,
+#   smDistance= 0.375,
+#   normals   = FALSE) {
+#   xIn <- getVertsMat(x, nPtsMin=4L)
+#   if(!is.function(normalsFun) || !inherits(normalsFun, "CGALnormalsFun")) {
+#     stop("Invalid argument `normalsFun` must be a function as ",
+#          "returned by `getNormalsFun`")
+#   }
+#   if(missing(spacing)) {
+#     spacing <- -1.0
+#   } else {
+#     stopifnot(isPositiveNumber(spacing))
+#   }
+#   stopifnot(isPositiveNumber(smAngle))
+#   stopifnot(isPositiveNumber(smRadius))
+#   stopifnot(isPositiveNumber(smDistance))
+#   ## normalsIn matrix does not need to be transposed because it comes vom C++
+#   normalsIn <- normalsFun(xIn)
+#
+#   mesh_cpp  <- reconstructPoisson_cpp(
+#     t(xIn), normalsIn, spacing, smAngle, smRadius, smDistance, normals)
+#   fromCPP(mesh_cpp)
+# }
 
 #' @title Scale-space surface reconstruction
 #' @description Scale-space surface reconstruction of a 3D surface mesh from a cloud of 3D points.

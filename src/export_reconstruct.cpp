@@ -175,7 +175,10 @@ Rcpp::List reconstructAFS_cpp(const Rcpp::NumericMatrix pts,
 // code adapated from
 // https://doc.cgal.org/latest/Poisson_surface_reconstruction_3/Poisson_surface_reconstruction_3_2poisson_reconstruction_function_8cpp-example.html
 // ----------------------------------------------------------------------- //
-// [[Rcpp::export]]
+// TODO
+// add back once new version of BH is on CRAN
+/*
+// --- [[Rcpp::export]]
 Rcpp::List reconstructPoisson_cpp(const Rcpp::NumericMatrix pts,
                                   const Rcpp::NumericMatrix normalsIn,
                                   const double spacing,
@@ -183,9 +186,6 @@ Rcpp::List reconstructPoisson_cpp(const Rcpp::NumericMatrix pts,
                                   const double smRadius,
                                   const double smDistance,
                                   const bool normals) {
-// TODO
-// add back once new version of BH is on CRAN
-/*
   const std::size_t nPts = pts.ncol();
   using P3V3 = std::pair<Point3, Vector3>;  // Point3 with normal Vector3
   std::vector<P3V3> points_wn(nPts);   // points with normals
@@ -245,9 +245,9 @@ Rcpp::List reconstructPoisson_cpp(const Rcpp::NumericMatrix pts,
       }
   }
   return get_rmesh<K, Mesh3, Point3, Vector3>(mesh, false, normals);
- */
   return Rcpp::List::create();
 }
+*/
 
 // ----------------------------------------------------------------------- //
 // code adapted from

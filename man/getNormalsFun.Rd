@@ -27,7 +27,7 @@ Returns a function which estimates normals for a
 \details{
 See \url{https://doc.cgal.org/latest/Point_set_processing_3/} for details.
 The \code{getNormalsFun} function is intended to be used in the
-\code{\link[SurfaceMesh]{reconstructPoisson}} function. If you want to use it for
+\code{reconstructPoisson} function. If you want to use it for
 another purpose, be careful because the function it returns does not
 check the matrix it takes as argument.
 }
@@ -37,12 +37,12 @@ library(rgl)
 mesh     <- dataHeart1
 mesh_rgl <- toRGL(mesh)
 fun      <- getNormalsFun(6)
-mesh_psr <- reconstructPoisson(mesh[["vertices"]],
-                               normalsFun=fun,
-                               smAngle=10,
-                               smRadius=1.5,
-                               smDistance=0.3)
-
+# mesh_psr <- reconstructPoisson(mesh[["vertices"]],
+#                                normalsFun=fun,
+#                                smAngle=10,
+#                                smRadius=1.5,
+#                                smDistance=0.3)
+#
 # TODO
 # add back once new version of BH is on CRAN
 # mesh_psr_rgl <- toRGL(mesh_psr)

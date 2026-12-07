@@ -76,11 +76,7 @@ wire3d(mesh_rem_rgl)
 }
 \seealso{
 See \code{\link[SurfaceMesh]{remeshACVD}},
-\code{\link[SurfaceMesh]{remeshDelaunay}},
-\code{\link[SurfaceMesh]{remeshSimplify}},
-\code{\link[SurfaceMesh]{remeshSmoothShape}},
-\code{\link[SurfaceMesh]{remeshSmoothAngle}},
-\code{\link[SurfaceMesh]{remeshSmoothTangentRelax}}
+\code{\link[SurfaceMesh]{remeshSimplify}}
 for other remeshing operations.
 }
 \author{

@@ -85,10 +85,7 @@ remeshDelaunay <- function(x,
   storage.mode(facetDist)      <- "double"
   storage.mode(dihedralAngle)  <- "double"
   meshCPP <- fromR(x)
-  # TODO
-  # add back once new version of BH is on CRAN
-  # meshOut <- remeshDelaunay_cpp(
-  #   meshCPP, edgeSize, facetAngle, facetDist, protectConstraints, dihedralAngle, normals)
-  # fromCPP(meshOut)
-  NULL
+  meshOut <- remeshDelaunay_cpp(
+    meshCPP, edgeSize, facetAngle, facetDist, protectConstraints, dihedralAngle, normals)
+  fromCPP(meshOut)
 }

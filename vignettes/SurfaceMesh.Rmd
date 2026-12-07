@@ -398,36 +398,39 @@ wire3d(mesh_s_rgl)
 ```
 
 ## Smoothing
+
+**Temporarily not implemented until solution for calling `rand` is found.**
+
 ### Smooth Shape
 
 ```{r}
-mesh       <- dataHeart1
-mesh_rgl   <- toRGL(mesh)
-mesh_s     <- remeshSmoothShape(mesh, nIter=5L, time=1)
-mesh_s_rgl <- toRGL(mesh_s)
-
-mfrow3d(1, 2)
-view3d(0, -90, zoom=0.7)
-shade3d(mesh_rgl, col="forestgreen")
-next3d()
-view3d(0, -90, zoom=0.7)
-shade3d(mesh_s_rgl, col="darkolivegreen4")
+# mesh       <- dataHeart1
+# mesh_rgl   <- toRGL(mesh)
+# mesh_s     <- remeshSmoothShape(mesh, nIter=5L, time=1)
+# mesh_s_rgl <- toRGL(mesh_s)
+#
+# mfrow3d(1, 2)
+# view3d(0, -90, zoom=0.7)
+# shade3d(mesh_rgl, col="forestgreen")
+# next3d()
+# view3d(0, -90, zoom=0.7)
+# shade3d(mesh_s_rgl, col="darkolivegreen4")
 ```
 
 ### Angle Smoothing
 
 ```{r}
-mesh       <- makeMesh(dataSeptuaginta, triangulate=TRUE)
-mesh_rgl   <- toRGL(mesh)
-mesh_s     <- remeshSmoothAngle(mesh, nIter=5L)
-mesh_s_rgl <- toRGL(mesh_s)
-
-mfrow3d(1, 2)
-view3d(45, -45, zoom=0.7)
-shade3d(mesh_rgl, col="darkviolet")
-next3d()
-view3d(45, -45, zoom=0.7)
-shade3d(mesh_s_rgl, col="gray")
+# mesh       <- makeMesh(dataSeptuaginta, triangulate=TRUE)
+# mesh_rgl   <- toRGL(mesh)
+# mesh_s     <- remeshSmoothAngle(mesh, nIter=5L)
+# mesh_s_rgl <- toRGL(mesh_s)
+#
+# mfrow3d(1, 2)
+# view3d(45, -45, zoom=0.7)
+# shade3d(mesh_rgl, col="darkviolet")
+# next3d()
+# view3d(45, -45, zoom=0.7)
+# shade3d(mesh_s_rgl, col="gray")
 ```
 
 Note that CGAL `angle_and_area_smoothing()` supports smoothing by area
@@ -438,17 +441,17 @@ not enabled here.
 ### Tangential Relaxation
 
 ```{r}
-mesh       <- makeMesh(dataSeptuaginta, triangulate=TRUE)
-mesh_rgl   <- toRGL(mesh)
-mesh_s     <- remeshSmoothTangentRelax(mesh, nIter=5L)
-mesh_s_rgl <- toRGL(mesh_s)
-
-mfrow3d(1, 2)
-view3d(45, -45, zoom=0.7)
-shade3d(mesh_rgl, col="gray")
-next3d()
-view3d(45, -45, zoom=0.7)
-shade3d(mesh_s_rgl, col="royalblue3")
+# mesh       <- makeMesh(dataSeptuaginta, triangulate=TRUE)
+# mesh_rgl   <- toRGL(mesh)
+# mesh_s     <- remeshSmoothTangentRelax(mesh, nIter=5L)
+# mesh_s_rgl <- toRGL(mesh_s)
+#
+# mfrow3d(1, 2)
+# view3d(45, -45, zoom=0.7)
+# shade3d(mesh_rgl, col="gray")
+# next3d()
+# view3d(45, -45, zoom=0.7)
+# shade3d(mesh_s_rgl, col="royalblue3")
 ```
 
 # Subdivision

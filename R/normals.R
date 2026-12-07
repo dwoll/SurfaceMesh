@@ -24,7 +24,7 @@
 #'   unit normal per point.
 #' @details See \url{https://doc.cgal.org/latest/Point_set_processing_3/} for details.
 #'   The \code{getNormalsFun} function is intended to be used in the
-#'   \code{\link[SurfaceMesh]{reconstructPoisson}} function. If you want to use it for
+#'   \code{reconstructPoisson} function. If you want to use it for
 #'   another purpose, be careful because the function it returns does not
 #'   check the matrix it takes as argument.
 #' @author Originally developed by Stephane Laurent, adapted by Daniel Wollschlaeger.

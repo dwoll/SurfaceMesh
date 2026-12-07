@@ -64,9 +64,8 @@ alphaWrap <- function(x, alphaRel, offsetRel, normals=FALSE) {
   stopifnot(isPositiveNumber(offsetRel))
   stopifnot(isBoolean(normals))
   xIn     <- getVertsMat(x, nPtsMin=4L)
-  # meshOut <- alphaWrapPoints_cpp(t(xIn), alphaRel, offsetRel, normals)
+  meshOut <- alphaWrapPoints_cpp(t(xIn), alphaRel, offsetRel, normals)
   ## meshCPP <- fromR(x)
   ## alphaWrapMesh_cpp(meshCPP, alphaRel, offsetRel, normals)
-  # fromCPP(meshOut)
-  NULL
+  fromCPP(meshOut)
 }

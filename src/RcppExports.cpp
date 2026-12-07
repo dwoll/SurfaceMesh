@@ -11,34 +11,6 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
-// alphaWrapPoints_cpp
-Rcpp::List alphaWrapPoints_cpp(const Rcpp::NumericMatrix pts, const double alpha_rel, const double offset_rel, const bool normals);
-RcppExport SEXP _SurfaceMesh_alphaWrapPoints_cpp(SEXP ptsSEXP, SEXP alpha_relSEXP, SEXP offset_relSEXP, SEXP normalsSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Rcpp::NumericMatrix >::type pts(ptsSEXP);
-    Rcpp::traits::input_parameter< const double >::type alpha_rel(alpha_relSEXP);
-    Rcpp::traits::input_parameter< const double >::type offset_rel(offset_relSEXP);
-    Rcpp::traits::input_parameter< const bool >::type normals(normalsSEXP);
-    rcpp_result_gen = Rcpp::wrap(alphaWrapPoints_cpp(pts, alpha_rel, offset_rel, normals));
-    return rcpp_result_gen;
-END_RCPP
-}
-// alphaWrapMesh_cpp
-Rcpp::List alphaWrapMesh_cpp(const Rcpp::List rmesh, const double alpha_rel, const double offset_rel, const bool normals);
-RcppExport SEXP _SurfaceMesh_alphaWrapMesh_cpp(SEXP rmeshSEXP, SEXP alpha_relSEXP, SEXP offset_relSEXP, SEXP normalsSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Rcpp::List >::type rmesh(rmeshSEXP);
-    Rcpp::traits::input_parameter< const double >::type alpha_rel(alpha_relSEXP);
-    Rcpp::traits::input_parameter< const double >::type offset_rel(offset_relSEXP);
-    Rcpp::traits::input_parameter< const bool >::type normals(normalsSEXP);
-    rcpp_result_gen = Rcpp::wrap(alphaWrapMesh_cpp(rmesh, alpha_rel, offset_rel, normals));
-    return rcpp_result_gen;
-END_RCPP
-}
 // boolIntersectionEK_cpp
 Rcpp::List boolIntersectionEK_cpp(const Rcpp::List rmeshes, const bool repairSoup, const bool normals, const bool verbose);
 RcppExport SEXP _SurfaceMesh_boolIntersectionEK_cpp(SEXP rmeshesSEXP, SEXP repairSoupSEXP, SEXP normalsSEXP, SEXP verboseSEXP) {
@@ -737,51 +709,6 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
-// remeshSmoothShape_cpp
-Rcpp::List remeshSmoothShape_cpp(const Rcpp::List rmesh, const Rcpp::IntegerVector face_idx, const unsigned int nIter, const double time, const bool normals);
-RcppExport SEXP _SurfaceMesh_remeshSmoothShape_cpp(SEXP rmeshSEXP, SEXP face_idxSEXP, SEXP nIterSEXP, SEXP timeSEXP, SEXP normalsSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Rcpp::List >::type rmesh(rmeshSEXP);
-    Rcpp::traits::input_parameter< const Rcpp::IntegerVector >::type face_idx(face_idxSEXP);
-    Rcpp::traits::input_parameter< const unsigned int >::type nIter(nIterSEXP);
-    Rcpp::traits::input_parameter< const double >::type time(timeSEXP);
-    Rcpp::traits::input_parameter< const bool >::type normals(normalsSEXP);
-    rcpp_result_gen = Rcpp::wrap(remeshSmoothShape_cpp(rmesh, face_idx, nIter, time, normals));
-    return rcpp_result_gen;
-END_RCPP
-}
-// remeshSmoothAA_cpp
-Rcpp::List remeshSmoothAA_cpp(const Rcpp::List rmesh, const double dihedralAngle, const unsigned int nIter, const bool useSafeConstr, const bool doProject, const bool normals);
-RcppExport SEXP _SurfaceMesh_remeshSmoothAA_cpp(SEXP rmeshSEXP, SEXP dihedralAngleSEXP, SEXP nIterSEXP, SEXP useSafeConstrSEXP, SEXP doProjectSEXP, SEXP normalsSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Rcpp::List >::type rmesh(rmeshSEXP);
-    Rcpp::traits::input_parameter< const double >::type dihedralAngle(dihedralAngleSEXP);
-    Rcpp::traits::input_parameter< const unsigned int >::type nIter(nIterSEXP);
-    Rcpp::traits::input_parameter< const bool >::type useSafeConstr(useSafeConstrSEXP);
-    Rcpp::traits::input_parameter< const bool >::type doProject(doProjectSEXP);
-    Rcpp::traits::input_parameter< const bool >::type normals(normalsSEXP);
-    rcpp_result_gen = Rcpp::wrap(remeshSmoothAA_cpp(rmesh, dihedralAngle, nIter, useSafeConstr, doProject, normals));
-    return rcpp_result_gen;
-END_RCPP
-}
-// remeshSmoothTR_cpp
-Rcpp::List remeshSmoothTR_cpp(const Rcpp::List rmesh, const unsigned int nIter, const bool relaxConstr, const bool normals);
-RcppExport SEXP _SurfaceMesh_remeshSmoothTR_cpp(SEXP rmeshSEXP, SEXP nIterSEXP, SEXP relaxConstrSEXP, SEXP normalsSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Rcpp::List >::type rmesh(rmeshSEXP);
-    Rcpp::traits::input_parameter< const unsigned int >::type nIter(nIterSEXP);
-    Rcpp::traits::input_parameter< const bool >::type relaxConstr(relaxConstrSEXP);
-    Rcpp::traits::input_parameter< const bool >::type normals(normalsSEXP);
-    rcpp_result_gen = Rcpp::wrap(remeshSmoothTR_cpp(rmesh, nIter, relaxConstr, normals));
-    return rcpp_result_gen;
-END_RCPP
-}
 // subdivideCatmullClark_cpp
 Rcpp::List subdivideCatmullClark_cpp(const Rcpp::List rmesh, const unsigned int nIter, const bool normals);
 RcppExport SEXP _SurfaceMesh_subdivideCatmullClark_cpp(SEXP rmeshSEXP, SEXP nIterSEXP, SEXP normalsSEXP) {
@@ -837,8 +764,6 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_SurfaceMesh_alphaWrapPoints_cpp", (DL_FUNC) &_SurfaceMesh_alphaWrapPoints_cpp, 4},
-    {"_SurfaceMesh_alphaWrapMesh_cpp", (DL_FUNC) &_SurfaceMesh_alphaWrapMesh_cpp, 4},
     {"_SurfaceMesh_boolIntersectionEK_cpp", (DL_FUNC) &_SurfaceMesh_boolIntersectionEK_cpp, 4},
     {"_SurfaceMesh_boolDifferenceEK_cpp", (DL_FUNC) &_SurfaceMesh_boolDifferenceEK_cpp, 5},
     {"_SurfaceMesh_boolUnionEK_cpp", (DL_FUNC) &_SurfaceMesh_boolUnionEK_cpp, 4},
@@ -890,9 +815,6 @@ static const R_CallMethodDef CallEntries[] = {
     {"_SurfaceMesh_remeshIsoAdapt_cpp", (DL_FUNC) &_SurfaceMesh_remeshIsoAdapt_cpp, 9},
     {"_SurfaceMesh_simplifyLT_cpp", (DL_FUNC) &_SurfaceMesh_simplifyLT_cpp, 8},
     {"_SurfaceMesh_simplifyGH_cpp", (DL_FUNC) &_SurfaceMesh_simplifyGH_cpp, 7},
-    {"_SurfaceMesh_remeshSmoothShape_cpp", (DL_FUNC) &_SurfaceMesh_remeshSmoothShape_cpp, 5},
-    {"_SurfaceMesh_remeshSmoothAA_cpp", (DL_FUNC) &_SurfaceMesh_remeshSmoothAA_cpp, 6},
-    {"_SurfaceMesh_remeshSmoothTR_cpp", (DL_FUNC) &_SurfaceMesh_remeshSmoothTR_cpp, 4},
     {"_SurfaceMesh_subdivideCatmullClark_cpp", (DL_FUNC) &_SurfaceMesh_subdivideCatmullClark_cpp, 3},
     {"_SurfaceMesh_subdivideDooSabin_cpp", (DL_FUNC) &_SurfaceMesh_subdivideDooSabin_cpp, 4},
     {"_SurfaceMesh_subdivideSqrt3_cpp", (DL_FUNC) &_SurfaceMesh_subdivideSqrt3_cpp, 3},
