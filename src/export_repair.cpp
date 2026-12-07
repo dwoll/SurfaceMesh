@@ -14,16 +14,13 @@
 #include "SurfaceMesh.h"
 #endif
 
-#include <CGAL/boost/graph/border.h>
-// #include <CGAL/make_conforming_constrained_Delaunay_triangulation_3.h>
-#include <CGAL/Polygon_mesh_processing/triangulate_hole.h>
+#include <CGAL/make_conforming_constrained_Delaunay_triangulation_3.h>
 #include <CGAL/Polygon_mesh_processing/polygon_soup_to_polygon_mesh.h>
 #include <CGAL/Polygon_mesh_processing/orient_polygon_soup.h>
 #include <CGAL/Polygon_mesh_processing/autorefinement.h>
 #include <CGAL/Polygon_mesh_processing/polygon_mesh_to_polygon_soup.h>
 #include <CGAL/Polygon_mesh_processing/repair_polygon_soup.h>
 #include <CGAL/Polygon_mesh_processing/self_intersections.h>
-#include <CGAL/Polygon_mesh_processing/polygon_soup_self_intersections.h>
 
 // ----------------------------------------------------------------------- //
 // ----------------------------------------------------------------------- //

@@ -181,12 +181,20 @@ reconstructAFS_cpp <- function(pts, nNeighbors, repairSoup, normals) {
     .Call(`_SurfaceMesh_reconstructAFS_cpp`, pts, nNeighbors, repairSoup, normals)
 }
 
+reconstructPoisson_cpp <- function(pts, normalsIn, spacing, smAngle, smRadius, smDistance, normals) {
+    .Call(`_SurfaceMesh_reconstructPoisson_cpp`, pts, normalsIn, spacing, smAngle, smRadius, smDistance, normals)
+}
+
 reconstructSSS_cpp <- function(pts, nScaleIter, nNeighbors, nSamples, separateShells, forceManifold, borderAngle, repairSoup, normals) {
     .Call(`_SurfaceMesh_reconstructSSS_cpp`, pts, nScaleIter, nNeighbors, nSamples, separateShells, forceManifold, borderAngle, repairSoup, normals)
 }
 
 remeshACVD_cpp <- function(rmesh, method, nb_clusters, vert_count_ratio, gradation_factor, normals) {
     .Call(`_SurfaceMesh_remeshACVD_cpp`, rmesh, method, nb_clusters, vert_count_ratio, gradation_factor, normals)
+}
+
+remeshDelaunay_cpp <- function(rmesh, edgeSize, facetAngle, facetDist, protectConstraints, dihedralAngle, normals) {
+    .Call(`_SurfaceMesh_remeshDelaunay_cpp`, rmesh, edgeSize, facetAngle, facetDist, protectConstraints, dihedralAngle, normals)
 }
 
 remeshIsoUniform_cpp <- function(rmesh, targetEdgeLen, nIter, nRelaxSteps, protectConstraints, dihedralAngle, normals) {

@@ -69,7 +69,8 @@ wire3d(mesh_d_rgl)
 
 }
 \seealso{
-See \code{\link[SurfaceMesh]{remeshIsotropic}},
+See \code{\link[SurfaceMesh]{remeshDelaunay}},
+\code{\link[SurfaceMesh]{remeshIsotropic}},
 \code{\link[SurfaceMesh]{remeshSimplify}},
 \code{\link[SurfaceMesh]{remeshSmoothShape}},
 \code{\link[SurfaceMesh]{remeshSmoothAngle}},

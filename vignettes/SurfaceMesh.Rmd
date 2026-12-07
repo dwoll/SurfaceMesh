@@ -344,23 +344,21 @@ wire3d(mesh_d_rgl)
 
 ## Surface Delaunay
 
-**Currently not used. Re-activated with next version of BH which will include the necessary Boost libraries**
-
 ```{r}
-# mesh     <- makeMesh(dataPentaPrism, triangulate=TRUE)
-# mesh_rgl <- toRGL(mesh)
-# mesh_d   <- remeshDelaunay(mesh,
-#                            edgeSize=0.2,
-#                            facetDist=0.2,
-#                            protectConstraints=TRUE)
-# mesh_d_rgl <- toRGL(mesh_d)
-#
-# mfrow3d(1, 2)
-# view3d(0, 30, zoom=0.8)
-# wire3d(mesh_rgl)
-# next3d()
-# view3d(0, 30, zoom=0.8)
-# wire3d(mesh_d_rgl)
+mesh     <- makeMesh(dataPentaPrism, triangulate=TRUE)
+mesh_rgl <- toRGL(mesh)
+mesh_d   <- remeshDelaunay(mesh,
+                           edgeSize=0.2,
+                           facetDist=0.2,
+                           protectConstraints=TRUE)
+mesh_d_rgl <- toRGL(mesh_d)
+
+mfrow3d(1, 2)
+view3d(0, 30, zoom=0.8)
+wire3d(mesh_rgl)
+next3d()
+view3d(0, 30, zoom=0.8)
+wire3d(mesh_d_rgl)
 ```
 
 ## Isotropic
@@ -575,22 +573,20 @@ shade3d(mesh_sss_rgl, col="rosybrown4")
 
 See [`CGAL` SSS](https://doc.cgal.org/latest/Poisson_surface_reconstruction_3/)
 
-**Currently not used. Re-activated with next version of BH which will include the necessary Boost libraries**
-
 ```{r}
-# mesh     <- makeMesh(dataSeptuaginta)
-# mesh_rgl <- toRGL(mesh)
-# mesh_psr <- reconstructPoisson(mesh[["vertices"]],
-#                                normalsFun=getNormalsFun(6L),
-#                                smAngle=20,
-#                                smRadius=1,
-#                                smDistance=20)
-# mesh_psr_rgl <- toRGL(mesh_psr)
-#
-# mfrow3d(1, 2)
-# shade3d(mesh_rgl, col="gray")
-# next3d()
-# shade3d(mesh_psr_rgl, col="gray")
+mesh     <- makeMesh(dataSeptuaginta)
+mesh_rgl <- toRGL(mesh)
+mesh_psr <- reconstructPoisson(mesh[["vertices"]],
+                               normalsFun=getNormalsFun(6L),
+                               smAngle=20,
+                               smRadius=1,
+                               smDistance=20)
+mesh_psr_rgl <- toRGL(mesh_psr)
+
+mfrow3d(1, 2)
+shade3d(mesh_rgl, col="gray")
+next3d()
+shade3d(mesh_psr_rgl, col="gray")
 ```
 
 ## Alpha Wrapping
