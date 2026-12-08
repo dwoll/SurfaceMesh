@@ -173,10 +173,6 @@ reconstructAFS_cpp <- function(pts, nNeighbors, repairSoup, normals) {
     .Call(`_SurfaceMesh_reconstructAFS_cpp`, pts, nNeighbors, repairSoup, normals)
 }
 
-reconstructPoisson_cpp <- function(pts, normalsIn, spacing, smAngle, smRadius, smDistance, normals) {
-    .Call(`_SurfaceMesh_reconstructPoisson_cpp`, pts, normalsIn, spacing, smAngle, smRadius, smDistance, normals)
-}
-
 reconstructSSS_cpp <- function(pts, nScaleIter, nNeighbors, nSamples, separateShells, forceManifold, borderAngle, repairSoup, normals) {
     .Call(`_SurfaceMesh_reconstructSSS_cpp`, pts, nScaleIter, nNeighbors, nSamples, separateShells, forceManifold, borderAngle, repairSoup, normals)
 }

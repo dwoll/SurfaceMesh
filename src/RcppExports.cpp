@@ -569,23 +569,6 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
-// reconstructPoisson_cpp
-Rcpp::List reconstructPoisson_cpp(const Rcpp::NumericMatrix pts, const Rcpp::NumericMatrix normalsIn, const double spacing, const double smAngle, const double smRadius, const double smDistance, const bool normals);
-RcppExport SEXP _SurfaceMesh_reconstructPoisson_cpp(SEXP ptsSEXP, SEXP normalsInSEXP, SEXP spacingSEXP, SEXP smAngleSEXP, SEXP smRadiusSEXP, SEXP smDistanceSEXP, SEXP normalsSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Rcpp::NumericMatrix >::type pts(ptsSEXP);
-    Rcpp::traits::input_parameter< const Rcpp::NumericMatrix >::type normalsIn(normalsInSEXP);
-    Rcpp::traits::input_parameter< const double >::type spacing(spacingSEXP);
-    Rcpp::traits::input_parameter< const double >::type smAngle(smAngleSEXP);
-    Rcpp::traits::input_parameter< const double >::type smRadius(smRadiusSEXP);
-    Rcpp::traits::input_parameter< const double >::type smDistance(smDistanceSEXP);
-    Rcpp::traits::input_parameter< const bool >::type normals(normalsSEXP);
-    rcpp_result_gen = Rcpp::wrap(reconstructPoisson_cpp(pts, normalsIn, spacing, smAngle, smRadius, smDistance, normals));
-    return rcpp_result_gen;
-END_RCPP
-}
 // reconstructSSS_cpp
 Rcpp::List reconstructSSS_cpp(const Rcpp::NumericMatrix pts, const int nScaleIter, const int nNeighbors, const int nSamples, const bool separateShells, const bool forceManifold, const double borderAngle, const bool repairSoup, const bool normals);
 RcppExport SEXP _SurfaceMesh_reconstructSSS_cpp(SEXP ptsSEXP, SEXP nScaleIterSEXP, SEXP nNeighborsSEXP, SEXP nSamplesSEXP, SEXP separateShellsSEXP, SEXP forceManifoldSEXP, SEXP borderAngleSEXP, SEXP repairSoupSEXP, SEXP normalsSEXP) {
@@ -807,7 +790,6 @@ static const R_CallMethodDef CallEntries[] = {
     {"_SurfaceMesh_getAverageSpacing_cpp", (DL_FUNC) &_SurfaceMesh_getAverageSpacing_cpp, 2},
     {"_SurfaceMesh_removeOutliers_cpp", (DL_FUNC) &_SurfaceMesh_removeOutliers_cpp, 4},
     {"_SurfaceMesh_reconstructAFS_cpp", (DL_FUNC) &_SurfaceMesh_reconstructAFS_cpp, 4},
-    {"_SurfaceMesh_reconstructPoisson_cpp", (DL_FUNC) &_SurfaceMesh_reconstructPoisson_cpp, 7},
     {"_SurfaceMesh_reconstructSSS_cpp", (DL_FUNC) &_SurfaceMesh_reconstructSSS_cpp, 9},
     {"_SurfaceMesh_remeshACVD_cpp", (DL_FUNC) &_SurfaceMesh_remeshACVD_cpp, 6},
     {"_SurfaceMesh_remeshDelaunay_cpp", (DL_FUNC) &_SurfaceMesh_remeshDelaunay_cpp, 7},

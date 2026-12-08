@@ -53,7 +53,7 @@ shade3d(mesh_fill_rgl, col="gray")
 
 }
 \seealso{
-See \code{\link[SurfaceMesh]{removeSelfIntersections}} for removing
+See \code{removeSelfIntersections} for removing
 self-intersections.
 }
 \author{
