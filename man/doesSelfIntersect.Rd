@@ -49,7 +49,7 @@ doesSelfIntersect(mesh)
 
 }
 \seealso{
-See \code{removeSelfIntersections} for removing
+See \code{\link[SurfaceMesh]{removeSelfIntersections}} for removing
 self-intersections.
 }
 \author{

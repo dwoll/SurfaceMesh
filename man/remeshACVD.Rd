@@ -70,6 +70,7 @@ wire3d(mesh_d_rgl)
 }
 \seealso{
 See \code{\link[SurfaceMesh]{remeshIsotropic}},
+\code{\link[SurfaceMesh]{remeshDelaunay}},
 \code{\link[SurfaceMesh]{remeshSimplify}}
 for other remeshing operations.
 }

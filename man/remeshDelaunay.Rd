@@ -70,10 +70,7 @@ mesh_d     <- remeshDelaunay(mesh,
 \seealso{
 See \code{\link[SurfaceMesh]{remeshACVD}},
 \code{\link[SurfaceMesh]{remeshIsotropic}},
-\code{\link[SurfaceMesh]{remeshSimplify}},
-\code{\link[SurfaceMesh]{remeshSmoothShape}},
-\code{\link[SurfaceMesh]{remeshSmoothAngle}},
-\code{\link[SurfaceMesh]{remeshSmoothTangentRelax}}
+\code{\link[SurfaceMesh]{remeshSimplify}}
 for other remeshing operations.
 }
 \author{

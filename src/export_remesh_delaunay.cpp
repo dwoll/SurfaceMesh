@@ -7,12 +7,10 @@
 #include "SurfaceMesh.h"
 #endif
 
-// TODO
-// add back once new version of BH is on CRAN
-// #include <CGAL/Polygon_mesh_processing/self_intersections.h>
-// #include <CGAL/Polygon_mesh_processing/surface_Delaunay_remeshing.h>
-// #include <CGAL/Polygon_mesh_processing/detect_features.h>
-// #include <CGAL/Mesh_constant_domain_field_3.h>
+#include <CGAL/Polygon_mesh_processing/self_intersections.h>
+#include <CGAL/Polygon_mesh_processing/surface_Delaunay_remeshing.h>
+#include <CGAL/Polygon_mesh_processing/detect_features.h>
+#include <CGAL/Mesh_constant_domain_field_3.h>
 
 // ----------------------------------------------------------------------- //
 // const double facetSize,
@@ -25,9 +23,6 @@ Rcpp::List remeshDelaunay_cpp(
     const bool   protectConstraints,
     const double dihedralAngle,
     const bool   normals) {
-// TODO
-// add back once new version of BH is on CRAN
-/*
     Mesh3 mesh = make_surf_mesh_valid<Mesh3, Point3, Vector3>(
         rmesh,
         false,       // soup
@@ -67,6 +62,4 @@ Rcpp::List remeshDelaunay_cpp(
 
     // remeshing requires triangle mesh -> output is triangle
     return get_rmesh<K, Mesh3, Point3, Vector3>(mesh_out, false, normals);
-    */
-     return Rcpp::List::create();
 }

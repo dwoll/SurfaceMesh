@@ -73,6 +73,7 @@ wire3d(mesh_s_rgl)
 }
 \seealso{
 See \code{\link[SurfaceMesh]{remeshACVD}},
+\code{\link[SurfaceMesh]{remeshDelaunay}},
 \code{\link[SurfaceMesh]{remeshIsotropic}}
 for other remeshing operations.
 }

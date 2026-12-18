@@ -73,6 +73,7 @@ shade3d(mesh_sss_rgl, col="gray")
 }
 \seealso{
 \code{\link[SurfaceMesh]{removeOutliers}},
+\code{\link[SurfaceMesh]{reconstructPoisson}},
 \code{\link[SurfaceMesh]{reconstructAFS}}
 }
 \author{
