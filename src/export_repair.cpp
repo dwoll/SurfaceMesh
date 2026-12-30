@@ -75,10 +75,11 @@ MeshT fill_boundary_holes(
             CGAL::parameters::face_output_iterator(std::back_inserter(patch_facets))
                            .vertex_output_iterator(std::back_inserter(patch_vertices))));
     } else {
-        success = std::get<0>(PMP::triangulate_and_refine_hole(
+        PMP::triangulate_and_refine_hole(
             mesh, h,
             CGAL::parameters::face_output_iterator(std::back_inserter(patch_facets))
-                           .vertex_output_iterator(std::back_inserter(patch_vertices))));
+                           .vertex_output_iterator(std::back_inserter(patch_vertices)));
+        success = true;  // triangulate_and_refine_hole() does not indicate success
     }
     if(success) {
         nb_holes_ok++;

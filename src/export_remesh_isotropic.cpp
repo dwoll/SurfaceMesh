@@ -97,7 +97,7 @@ Rcpp::List remeshIsoAdapt_cpp(
         false);      // verbose
 
     if(edgeMin >= edgeMax) {
-        Rcpp::stop("`edgeMin` must be smaller than `edgeMax`.")
+        Rcpp::stop("`edgeMin` must be smaller than `edgeMax`.");
     }
 
     // constrain edges with a dihedral angle over given value
