@@ -98,7 +98,7 @@ writeMesh <- function(x,
                       verbose = FALSE) {
   stopifnot(isString(filename))
   stopifnot(isBoolean(normals))
-  stopifnot(isPositiveInteger(precision))
+  stopifnot(isStrictPositiveInteger(precision))
   stopifnot(isBoolean(binary))
   stopifnot(isBoolean(verbose))
   if(inherits(x, "CGALmesh")) {

@@ -819,32 +819,32 @@ orientToBoundVolume <- function(x, normals = FALSE) {
 #' @export
 #' @importFrom rgl cylinder3d shade3d lines3d spheres3d
 plotEdges <- function(x,
-		                  edges,
-		                  color = "black",
-		                  lwd = 2,
-		                  edgesAsTubes = TRUE,
-		                  tubesRadius = 0.03,
-		                  verticesAsSpheres = TRUE,
-		                  only,
-		                  spheresRadius = 0.05,
-		                  spheresColor = color) {
+		              edges,
+		              color = "black",
+		              lwd = 2,
+		              edgesAsTubes = TRUE,
+		              tubesRadius = 0.03,
+		              verticesAsSpheres = TRUE,
+		              only,
+		              spheresRadius = 0.05,
+		              spheresColor = color) {
 	if(!is.matrix(x) || !is.numeric(x) || (nrow(x) <= 3L)) {
-    stop("`x` must be a numeric matrix with at least 3 points.", call. = TRUE)
-  }
+        stop("`x` must be a numeric matrix with at least 3 points.", call. = TRUE)
+    }
 	stopifnot(isPositiveNumber(lwd))
 	stopifnot(isBoolean(edgesAsTubes))
 	stopifnot(isPositiveNumber(tubesRadius))
 	stopifnot(isBoolean(verticesAsSpheres))
 	xRowIdx <- seq_len(nrow(x))
 	if(!missing(only)) {
-    stopifnot(all(only %in% xRowIdx))
+        stopifnot(all(only %in% xRowIdx))
 	}
 	stopifnot(isPositiveNumber(spheresRadius))
-  for(i in xRowIdx) {
+    for(i in seq_len(nrow(edges))) {
 		edge <- edges[i, ]
 		if(edgesAsTubes) {
 			tube <- cylinder3d(
-					x[edge, , drop=FALSE], radius = tubesRadius, sides = 90)
+			    x[edge, , drop=FALSE], radius = tubesRadius, sides = 90)
 			shade3d(tube, color = color)
 		} else {
 			lines3d(x[edge, , drop=FALSE], color = color, lwd = lwd)
@@ -1045,8 +1045,9 @@ setVertexNormals <- function(x, normals, tol=1e-8) {
 			       " (i.e., the output of the `makeMesh()` function).")
   }
   stopifnot(is.matrix(normals), is.numeric(normals), ncol(normals) == 3L)
+  stopifnot(nrow(normals) == nrow(x[["vertices"]]))
   ## check unit length of normals
-  stopifnot(all((sqrt(rowSums(normals^2)) - 1) < tol))
+  stopifnot(all(abs(sqrt(rowSums(normals^2)) - 1) < tol))
   storage.mode(normals) <- "double"
   if(anyNA(normals)) {
     stop("Vectors in `normals` with missing values are not allowed.", call. = TRUE)

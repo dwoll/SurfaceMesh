@@ -74,7 +74,7 @@ remeshACVD <- function(x,
 
   method_choices <- c("uniform_iso", "uniform_iso_qem", "uniform_qem", "adapt_iso")
   method         <- match.arg(tolower(method), choices=method_choices)
-  stopifnot(isPositiveInteger(nVerts))
+  stopifnot(isStrictPositiveInteger(nVerts))
   stopifnot(isPositiveNumber(vertCountRatio))
   if(method == "adapt_iso") {
     stopifnot(isPositiveNumber(gradationFactor))

@@ -16,7 +16,7 @@
       * Surface Delaunay
       * Isotropic
       * Triangulated surface mesh simplification 
-      * Smoothing
+      * Smoothing (currently inactive)
           * Smooth shape
           * Angle-based smoothing (area-based smoothing not supported)
           * Tangential relaxation
@@ -29,7 +29,7 @@
       * AFS
       * SSS
       * Poisson
-      * Alpha wrapping
+      * Alpha wrapping (currently inactive)
   * Bounding shapes
       * Axis-parallel bounding box
       * Optimal (oriented) bounding box

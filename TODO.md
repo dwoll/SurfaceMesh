@@ -1,5 +1,6 @@
 # TODO
 
+  * on MacOS, compiling the vignette produces warning "'rgl.init' failed, will use the null device"
   * read and write property maps (vertex normals, ...)
       * https://doc.cgal.org/latest/Surface_mesh/group__PkgSurfaceMeshIOFuncOFF.html
       * #include <CGAL/Surface_mesh/IO/OFF.h>
