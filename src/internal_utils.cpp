@@ -231,6 +231,13 @@ std::tuple<double, double, double> get_metro(
     mesh2, mesh1, dsts21, opts);
   // number of samples may differ between meshes
   const std::size_t nDst = dsts12.size() + dsts21.size();
+  // guard against sampling 0 points -> avoid 0/0 later
+  if(nDst == 0) {
+    return std::tuple<double, double, double>(std::nan("0"),
+                                              std::nan("0"),
+                                              std::nan("0"));
+  }
+
   // Hausdorff distance quantile
   const std::optional<double> dst12_q = get_quantile(dsts12, p);
   const std::optional<double> dst21_q = get_quantile(dsts21, p);

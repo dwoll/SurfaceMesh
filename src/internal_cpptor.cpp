@@ -79,20 +79,31 @@ Rcpp::DataFrame get_edges(const MeshT &mesh) {
       typename MeshT::Vertex_index t    = target(ed, mesh);
       typename MeshT::Halfedge_index h0 = mesh.halfedge(ed, 0);
       typename MeshT::Halfedge_index h1 = mesh.halfedge(ed, 1);
-      I1(i) = static_cast<int>(s) + 1;
-      I2(i) = static_cast<int>(t) + 1;
-      std::vector<PointT> points(4);
-      points[0] = mesh.point(s);
-      points[1] = mesh.point(t);
-      points[2] = mesh.point(mesh.target(mesh.next(h0)));
-      points[3] = mesh.point(mesh.target(mesh.next(h1)));
-      typename KernelT::FT len   = PMP::edge_length(h0, mesh);
-      typename KernelT::FT angle = CGAL::abs(CGAL::approximate_dihedral_angle(
-          points[0], points[1], points[2], points[3]));
+      const bool isBorderH0             = CGAL::is_border(h0, mesh);
+      const bool isBorderH1             = CGAL::is_border(h1, mesh);
+      typename KernelT::FT len          = PMP::edge_length(h0, mesh);
+      typename KernelT::FT angle        = 0;
+      bool isCoplanar                   = false;
+
+      if (!isBorderH0 && !isBorderH1) {
+          std::vector<PointT> points(4);
+          points[0] = mesh.point(s);
+          points[1] = mesh.point(t);
+          points[2] = mesh.point(mesh.target(mesh.next(h0)));
+          points[3] = mesh.point(mesh.target(mesh.next(h1)));
+
+          angle = CGAL::abs(CGAL::approximate_dihedral_angle(
+              points[0], points[1], points[2], points[3]));
+          isCoplanar = CGAL::coplanar(
+              points[0], points[1], points[2], points[3]);
+      }
+
+      I1(i)       = static_cast<int>(s) + 1;
+      I2(i)       = static_cast<int>(t) + 1;
       Length(i)   = CGAL::to_double<typename KernelT::FT>(len);
       Angle(i)    = CGAL::to_double<typename KernelT::FT>(angle);
       Exterior(i) = (angle < 179.0) || (angle > 181.0);
-      Coplanar(i) = CGAL::coplanar(points[0], points[1], points[2], points[3]);
+      Coplanar(i) = isCoplanar;
       i++;
   }
   Rcpp::DataFrame Edges = Rcpp::DataFrame::create(

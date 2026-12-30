@@ -240,7 +240,6 @@ Rcpp::List reconstructPoisson_cpp(const Rcpp::NumericMatrix pts,
       }
   }
   return get_rmesh<K, Mesh3, Point3, Vector3>(mesh, false, normals);
-  return Rcpp::List::create();
 }
 
 // ----------------------------------------------------------------------- //

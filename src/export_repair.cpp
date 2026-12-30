@@ -68,10 +68,18 @@ MeshT fill_boundary_holes(
     // }
     std::vector<face_descriptor>   patch_facets;
     std::vector<vertex_descriptor> patch_vertices;
-    bool success = std::get<0>(PMP::triangulate_refine_and_fair_hole(
-        mesh, h,
-        CGAL::parameters::face_output_iterator(std::back_inserter(patch_facets))
-                       .vertex_output_iterator(std::back_inserter(patch_vertices))));
+    bool success = false;
+    if(fair_hole) {
+        success = std::get<0>(PMP::triangulate_refine_and_fair_hole(
+            mesh, h,
+            CGAL::parameters::face_output_iterator(std::back_inserter(patch_facets))
+                           .vertex_output_iterator(std::back_inserter(patch_vertices))));
+    } else {
+        success = std::get<0>(PMP::triangulate_and_refine_hole(
+            mesh, h,
+            CGAL::parameters::face_output_iterator(std::back_inserter(patch_facets))
+                           .vertex_output_iterator(std::back_inserter(patch_vertices))));
+    }
     if(success) {
         nb_holes_ok++;
     } else {

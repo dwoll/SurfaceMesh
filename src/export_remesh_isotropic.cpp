@@ -96,6 +96,10 @@ Rcpp::List remeshIsoAdapt_cpp(
         false,       // repair_soup
         false);      // verbose
 
+    if(edgeMin >= edgeMax) {
+        Rcpp::stop("`edgeMin` must be smaller than `edgeMax`.")
+    }
+
     // constrain edges with a dihedral angle over given value
     using EIFMap = boost::property_map<Mesh3, CGAL::edge_is_feature_t>::type;
     EIFMap eif = get(CGAL::edge_is_feature, mesh);

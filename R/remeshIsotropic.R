@@ -94,6 +94,7 @@ remeshIsotropic <- function(
       stopifnot(isPositiveNumber(tol))
       stopifnot(isPositiveNumber(edgeMin))
       stopifnot(isPositiveNumber(edgeMax))
+      stopifnot(edgeMin < edgeMax)
       remeshIsoAdapt_cpp(meshCPP,
                          tol,
                          edgeMin,
