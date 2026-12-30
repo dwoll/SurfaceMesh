@@ -25,16 +25,15 @@ hasGL <- if(headless) {
   )
 }
 
-if(!hasGL) {
+if(hasGL) {
   try(while(rgl.cur() > 0) close3d(), silent=TRUE)
   options(rgl.useNULL=TRUE)
 }
 
-###
-
 # no display: skip chunks that call rgl plotting functions (eval=FALSE)
 # keyword 'rgl3d' is a chunk option (TRUE by default) that triggers the hook
 rglPattern <- "open3d|view3d|shade3d|wire3d|points3d|lines3d|segments3d|spheres3d|text3d|plot3d|next3d|mfrow3d|bg3d|rglwidget|snapshot3d|par3d|axes3d|title3d|decorate3d|bbox3d|aspect3d|triangles3d|quads3d|planes3d)"
+knitr::opts_chunk$set(rgl3d=TRUE)
 knitr::opts_hooks$set(rgl3d=function(options) {
     if(!hasGL && any(grepl(rglPattern, options$code))) {
       options$eval <- FALSE
