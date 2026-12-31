@@ -1,0 +1,3 @@
+**No—these symbols do not indicate calls to the usual system RNG functions** such as `rand`, `srand`, or `drand48`. They show Boost’s `rand48` engine and distribution code; Boost’s `rand48` is an internally implemented linear-congruential generator, not a call to the C library’s `drand48()`.
+
+There is a related system call: `nm -C -u` shows an undefined reference to `time`. CGAL’s `Random_impl.h` uses `std::time()` to seed its default `CGAL::Random`, which then uses Boost’s engine. So the object indicates **clock-seeded Boost randomness**, not a system RNG call. If the requirement is broader—*all randomness must use R’s RNG*—then this CGAL path would still need attention, since it uses an independent Boost RNG.
