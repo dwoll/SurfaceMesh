@@ -11,6 +11,34 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
+// alphaWrapPoints_cpp
+Rcpp::List alphaWrapPoints_cpp(const Rcpp::NumericMatrix pts, const double alpha_rel, const double offset_rel, const bool normals);
+RcppExport SEXP _SurfaceMesh_alphaWrapPoints_cpp(SEXP ptsSEXP, SEXP alpha_relSEXP, SEXP offset_relSEXP, SEXP normalsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Rcpp::NumericMatrix >::type pts(ptsSEXP);
+    Rcpp::traits::input_parameter< const double >::type alpha_rel(alpha_relSEXP);
+    Rcpp::traits::input_parameter< const double >::type offset_rel(offset_relSEXP);
+    Rcpp::traits::input_parameter< const bool >::type normals(normalsSEXP);
+    rcpp_result_gen = Rcpp::wrap(alphaWrapPoints_cpp(pts, alpha_rel, offset_rel, normals));
+    return rcpp_result_gen;
+END_RCPP
+}
+// alphaWrapMesh_cpp
+Rcpp::List alphaWrapMesh_cpp(const Rcpp::List rmesh, const double alpha_rel, const double offset_rel, const bool normals);
+RcppExport SEXP _SurfaceMesh_alphaWrapMesh_cpp(SEXP rmeshSEXP, SEXP alpha_relSEXP, SEXP offset_relSEXP, SEXP normalsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Rcpp::List >::type rmesh(rmeshSEXP);
+    Rcpp::traits::input_parameter< const double >::type alpha_rel(alpha_relSEXP);
+    Rcpp::traits::input_parameter< const double >::type offset_rel(offset_relSEXP);
+    Rcpp::traits::input_parameter< const bool >::type normals(normalsSEXP);
+    rcpp_result_gen = Rcpp::wrap(alphaWrapMesh_cpp(rmesh, alpha_rel, offset_rel, normals));
+    return rcpp_result_gen;
+END_RCPP
+}
 // boolIntersectionEK_cpp
 Rcpp::List boolIntersectionEK_cpp(const Rcpp::List rmeshes, const bool repairSoup, const bool normals, const bool verbose);
 RcppExport SEXP _SurfaceMesh_boolIntersectionEK_cpp(SEXP rmeshesSEXP, SEXP repairSoupSEXP, SEXP normalsSEXP, SEXP verboseSEXP) {
@@ -764,6 +792,8 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
+    {"_SurfaceMesh_alphaWrapPoints_cpp", (DL_FUNC) &_SurfaceMesh_alphaWrapPoints_cpp, 4},
+    {"_SurfaceMesh_alphaWrapMesh_cpp", (DL_FUNC) &_SurfaceMesh_alphaWrapMesh_cpp, 4},
     {"_SurfaceMesh_boolIntersectionEK_cpp", (DL_FUNC) &_SurfaceMesh_boolIntersectionEK_cpp, 4},
     {"_SurfaceMesh_boolDifferenceEK_cpp", (DL_FUNC) &_SurfaceMesh_boolDifferenceEK_cpp, 5},
     {"_SurfaceMesh_boolUnionEK_cpp", (DL_FUNC) &_SurfaceMesh_boolUnionEK_cpp, 4},

@@ -11,7 +11,7 @@
 ## ----------------------------------------------------------------------- //
 
 #' @noRd
-isFalsy <- function(x){
+isFalsy <- function(x) {
   isFALSE(x) || is.null(x) || is.na(x)
 }
 
@@ -46,27 +46,27 @@ isPositiveNumberVector <- function(x) {
 }
 
 #' @noRd
-isNonNegativeNumber <- function(x){
+isNonNegativeNumber <- function(x) {
 	is.numeric(x) && (length(x) == 1L) && (x >= 0) && !is.na(x)
 }
 
 #' @noRd
-isPositiveInteger <- function(x){
+isPositiveInteger <- function(x) {
 	is.numeric(x) && (length(x) == 1L) && !is.na(x) && (floor(x) == x) && (x >= 0)
 }
 
 #' @noRd
-isStrictPositiveInteger <- function(x){
+isStrictPositiveInteger <- function(x) {
 	isPositiveInteger(x) && (x > 0)
 }
 
 #' @noRd
-isBoolean <- function(x){
+isBoolean <- function(x) {
 	is.logical(x) && (length(x) == 1L) && !is.na(x)
 }
 
 #' @noRd
-isString <- function(x){
+isString <- function(x) {
   is.character(x) && (length(x) == 1L) && !is.na(x)
 }
 
